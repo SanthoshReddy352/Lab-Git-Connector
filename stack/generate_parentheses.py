@@ -1,25 +1,24 @@
 """
 Generate Parentheses · Medium · Stack
 Patterns: Backtracking, Stacks
-Solved in the Lab on 2026-12-11 · 11 min · accepted 13/13
+Solved in the Lab on 2026-12-21 · 8 min · accepted 13/13
 """
 
 class Solution:
     def generateParenthesis(self, n: int) -> list[str]:
-        result: list[str] = []
-        prefix: list[str] = []
-        def build(opened: int, closed: int) -> None:
-            if len(prefix) == 2 * n:
-                result.append("".join(prefix))
-                return
-            if opened < n:
+        opening, closing = 0,0 
+        res = []
+        prefix = []
+        def build(opening,closing):
+            if len(prefix) == 2*n:
+                res.append("".join(prefix))
+            if opening < n:
                 prefix.append("(")
-                build(opened + 1, closed)
+                build(opening + 1,closing)
                 prefix.pop()
-            if closed < opened:
+            if opening > closing:
                 prefix.append(")")
-                build(opened, closed + 1)
+                build(opening,closing + 1)
                 prefix.pop()
-
-        build(0, 0)
-        return result
+        build(0,0)
+        return res
